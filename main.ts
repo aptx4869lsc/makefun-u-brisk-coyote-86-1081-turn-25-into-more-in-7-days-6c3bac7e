@@ -14,10 +14,11 @@ function main(): void {
     .map((entry) => entry.name)
     .sort();
 
-  const payload = JSON.stringify({ line, entries }, null, 2) + "\n";
+  const payload = JSON.stringify({ line, entries }) + "\n";
 
   fs.mkdirSync(outputDir, { recursive: true });
-  fs.writeFileSync(path.join(outputDir, "result.json"), payload, "utf8");
+  fs.writeFileSync(path.join(outputDir, "line.txt"), line + "\n");
+  fs.writeFileSync(path.join(outputDir, "result.json"), payload);
 }
 
 main();
