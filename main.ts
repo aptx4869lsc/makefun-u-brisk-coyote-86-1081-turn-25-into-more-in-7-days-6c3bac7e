@@ -12,27 +12,10 @@ function main(): void {
     .readdirSync(inputDir, { withFileTypes: true })
     .filter((entry) => entry.isFile());
 
-  const lines: string[] = [];
-  for (const entry of entries) {
-    const text = fs
-      .readFileSync(path.join(inputDir, entry.name), "utf8")
-      .trim();
-    if (text.length === 0) continue;
-    for (const piece of text.split(/\r?\n/)) {
-      const trimmed = piece.trim();
-      if (trimmed.length > 0) lines.push(trimmed);
-    }
-  }
-
-  const chosen = line;
-  const payload = JSON.stringify(
-    { line: chosen, candidates: lines, count: lines.length },
-    null,
-    2,
-  );
+  const output = entries.map((entry) => `${entry.name}: ${line}`).join("\n");
 
   fs.mkdirSync(outputDir, { recursive: true });
-  fs.writeFileSync(path.join(outputDir, "result.json"), payload + "\n");
+  fs.writeFileSync(path.join(outputDir, "lines.txt"), output + "\n");
 }
 
 main();
