@@ -5,7 +5,7 @@ const inputDir = process.env.MAKEFUN_INPUT_DIR ?? "/input";
 const outputDir = "/output";
 
 const line =
-  "You salt the pot before tasting it — not to season, but to overrule the cook before the first spoonful lands.";
+  "You seasoned the stew before tasting it — not to improve it, but to make sure the cook knows who really decides what's edible.";
 
 function main(): void {
   const entries = fs
